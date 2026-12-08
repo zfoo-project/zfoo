@@ -15,9 +15,9 @@ package com.zfoo.net.core.udp;
 
 import com.zfoo.net.core.AbstractClient;
 import com.zfoo.net.core.HostAndPort;
-import com.zfoo.net.handler.BaseRouteHandler;
 import com.zfoo.net.handler.codec.udp.UdpCodecHandler;
 import com.zfoo.net.session.Session;
+import com.zfoo.net.util.SessionUtils;
 import com.zfoo.protocol.exception.RunException;
 import io.netty.bootstrap.Bootstrap;
 import io.netty.channel.Channel;
@@ -55,7 +55,14 @@ public class UdpClient extends AbstractClient<Channel> {
             throw new RunException("[{}] started failed", this.getClass().getSimpleName());
         }
 
-        var session = BaseRouteHandler.initChannel(channelFuture.channel());
+        // BaseRouteHandler.channelActive creates the session on the event loop after the bind completes.
+        // Look it up on the same event loop, so the lookup runs after channelActive instead of racing it.
+        var channel = channelFuture.channel();
+        var session = channel.eventLoop().submit(() -> SessionUtils.getSession(channel)).syncUninterruptibly().getNow();
+        if (session == null) {
+            channel.close();
+            throw new RunException("[{}] started failed, session not created", this.getClass().getSimpleName());
+        }
         return session;
     }
 
