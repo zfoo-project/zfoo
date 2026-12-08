@@ -65,7 +65,7 @@ function Long:fromString(str, radix)
     end
 
     if (type(str) ~= "string") then
-        error("str不是string类型参数")
+        error("str must be a string")
     end
 
     -- Radix must be between 2 and 36
