@@ -40,8 +40,35 @@ public interface IStorage<K, V> {
 
     Map<K, V> getData();
 
+    /**
+     * Get all resources whose non-unique index field equals {@code index}.
+     * <p>
+     * {@code func} must be a method reference to the getter (or record accessor) of a field annotated with
+     * {@link com.zfoo.storage.anno.Index @Index}, such as {@code StudentResource::getName}.
+     * The index name resolved from {@code func} is cached per {@code func} instance. Method references do not
+     * override equals, so only the same instance matches.
+     * The Java language does not promise that a method reference evaluates to the same instance each time,
+     * so on hot paths keep the reference in a {@code static final} field and reuse it to make sure the cache hits.
+     *
+     * @param <INDEX> type of the index value
+     * @param func  method reference to the getter of the index field
+     * @param index index value to look up
+     * @return the matching resources, or an empty list if none match
+     */
     <INDEX> List<V> getIndexes(Func1<V, INDEX> func, INDEX index);
 
+    /**
+     * Get the resource whose unique index field equals {@code uindex}.
+     * <p>
+     * {@code func} must be a method reference to the getter (or record accessor) of a field annotated with
+     * {@code @Index(unique = true)}. The same caching note as {@link #getIndexes} applies:
+     * on hot paths keep the method reference in a {@code static final} field and reuse it.
+     *
+     * @param <INDEX> type of the index value
+     * @param func   method reference to the getter of the unique index field
+     * @param uindex unique index value to look up
+     * @return the matching resource, or null if none matches
+     */
     @Nullable
     <INDEX> V getUniqueIndex(Func1<V, INDEX> func, INDEX uindex);
 

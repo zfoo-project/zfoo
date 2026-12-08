@@ -36,7 +36,9 @@ import java.util.*;
  * @author godotg
  */
 public abstract class AbstractStorage<K, V> implements IStorage<K, V> {
-    // Cache of lambda functions to index field names
+    // Cache of index lookup functions to index field names. Method references do not override equals, so only a
+    // reused Func1 instance hits the cache; callers should keep hot-path method references in static final fields.
+    // Entries are soft references and can be cleared under memory pressure, so new Func1 instances do not leak.
     private ConcurrentReferenceHashMap<Func1<V, ?>, String> funcCaches = new ConcurrentReferenceHashMap<>();
     // non-unique index
     protected Map<String, Map<Object, List<V>>> indexMap = new HashMap<>();
@@ -158,6 +160,11 @@ public abstract class AbstractStorage<K, V> implements IStorage<K, V> {
         return idDef;
     }
 
+    /**
+     * Resolve the index field name from a method reference such as {@code StudentResource::getName}.
+     * Resolving costs reflection on every miss (or applying {@code func} to the resources as a fallback),
+     * so the result is cached in {@link #funcCaches} per {@code func} instance.
+     */
     private <INDEX> String getMethodToField(Func1<V, INDEX> func) {
         var indexName = funcCaches.get(func);
         if (indexName != null) {

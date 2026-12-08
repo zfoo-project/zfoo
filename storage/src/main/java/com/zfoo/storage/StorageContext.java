@@ -56,10 +56,18 @@ public class StorageContext implements ApplicationListener<ApplicationContextEve
         return instance.storageManager.getStorage(clazz).get(id);
     }
 
+    /**
+     * Get all resources of {@code clazz} whose non-unique index field equals {@code index}.
+     * See {@link com.zfoo.storage.model.IStorage#getIndexes} for what {@code func} must be and how to reuse it.
+     */
     public static <INDEX, V> List<V> getIndexes(Class<V> clazz, Func1<V, INDEX> func, INDEX index) {
         return instance.storageManager.getStorage(clazz).getIndexes(func, index);
     }
 
+    /**
+     * Get the resource of {@code clazz} whose unique index field equals {@code uindex}.
+     * See {@link com.zfoo.storage.model.IStorage#getUniqueIndex} for what {@code func} must be and how to reuse it.
+     */
     public static <INDEX, V> V getUniqueIndex(Class<V> clazz, Func1<V, INDEX> func, INDEX uindex) {
         return instance.storageManager.getStorage(clazz).getUniqueIndex(func, uindex);
     }

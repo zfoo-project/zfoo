@@ -206,6 +206,10 @@ public class StorageManager implements IStorageManager {
         return (List<T>) storage.getAll();
     }
 
+    /**
+     * Get all resources of {@code clazz} whose non-unique index field equals {@code index}.
+     * See {@link IStorage#getIndexes} for what {@code func} must be and how to reuse it.
+     */
     public <T, INDEX> List<T> getIndexes(Class<T> clazz, Func1<T, INDEX> func, INDEX index) {
         var storage = getStorage(clazz);
         return storage.getIndexes(func, index);
