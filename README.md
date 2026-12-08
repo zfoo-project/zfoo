@@ -26,7 +26,7 @@ Perfect work development process, complete online solution
 - Projects with extremely high-performance requirements, such as website and game server frameworks, single server, global server, live chat, IM system, real-time push
 - Projects such as saving, development, deployment, operation and maintenance costs
 - As a backend infrastructure for **Godot, Unity, Cocos，Webgl, H5**, Network protocol supports tcp udp websocket http
-- [Keep it Simple and Stupid](https://baike.baidu.com/item/KISS原则/3242383), simple configuration, lightweight code
+- [Keep it Simple and Stupid](https://en.wikipedia.org/wiki/KISS_principle), simple configuration, lightweight code
 
 ## Ⅲ. Maven dependency✨
 
