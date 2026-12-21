@@ -19,6 +19,7 @@ import org.junit.Test;
 
 import java.lang.reflect.Modifier;
 import java.lang.reflect.*;
+import java.util.concurrent.atomic.AtomicInteger;
 
 public class JavassistTest {
     public static final int INTERVAL_TIME = 1000;
@@ -27,11 +28,14 @@ public class JavassistTest {
     public static final int B_CONSTANT = 888888888;
     public static final int C_CONSTANT = 7777777;
 
+    // Each run defines a new class: a class name can only be defined once per ClassPool and class loader
+    private static final AtomicInteger CLASS_ID = new AtomicInteger();
+
     @Test
     public void testD() throws NotFoundException, CannotCompileException, NoSuchMethodException, IllegalAccessException, InvocationTargetException, InstantiationException {
         ClassPool classPool = ClassPool.getDefault();
 
-        CtClass ctClass = classPool.makeClass("com.zfoo.protocol.javassist.DGetClass");
+        CtClass ctClass = classPool.makeClass("com.zfoo.protocol.javassist.DGetClass" + CLASS_ID.incrementAndGet());
 
         ctClass.addInterface(classPool.get(IDGet.class.getCanonicalName()));
 

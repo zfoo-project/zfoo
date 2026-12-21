@@ -45,7 +45,7 @@ public class JsonUtilTest {
     }
 
     @Test
-    public void object2String() {
+    public void object2String() throws Exception {
         User user = new User();
         user.setId("1000");
         user.setName("godotg");
@@ -64,7 +64,8 @@ public class JsonUtilTest {
         map.put(3, 3);
         user.setMap(map);
 
-        Assert.assertEquals(JsonUtils.object2String(user), userJson);
+        // Compare as JSON trees: the order of object fields and map entries in the output is not fixed
+        Assert.assertEquals(JsonUtils.MAPPER.readTree(userJson), JsonUtils.MAPPER.readTree(JsonUtils.object2String(user)));
     }
 
     @Test
