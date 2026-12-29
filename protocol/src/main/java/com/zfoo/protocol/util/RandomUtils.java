@@ -315,7 +315,7 @@ public abstract class RandomUtils {
         }
 
         final HashSet<T> result = new HashSet<T>(count);
-        int limit = collection.size();
+        int limit = source.size();
         while (result.size() < count) {
             result.add(randomEle(source, limit));
         }
